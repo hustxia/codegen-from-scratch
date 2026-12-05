@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>从零构建 AI 代码生成器 · 在线阅读</title>
+<meta name="description" content="Build Your Own AI Code Generator：42 天 · 67 个版本 · 255 次提交，一个几乎全程由 AI 助手驱动完成的完整项目实录。开源全文，免费在线读。">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/hustxia/codegen-from-scratch@main/assets/logo-128.png">
+<style>
+:root{
+  --bg:#f6f7fb;--surface:#ffffff;--ink:#1c2333;--ink-2:#4a5670;--ink-3:#8a94ab;
+  --line:#dfe3ee;--accent:#4c6ef5;--accent-2:#8b5cf6;--accent-soft:#eef1fe;--shadow:0 1px 3px rgba(30,42,80,.06);
+  --radius:12px;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
+}
+html[data-theme="dark"]{
+  --bg:#10141f;--surface:#1a2133;--ink:#e6ebf5;--ink-2:#a9b4cc;--ink-3:#78839c;
+  --line:#2c3550;--accent:#7c9aff;--accent-2:#a98cf0;--accent-soft:#232f52;--shadow:0 1px 3px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.85;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0;z-index:100;transition:width .1s}
+.topbar{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 20px}
+.topbar .brand{font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.topbar .brand img{width:28px;height:28px;border-radius:6px}
+.topbar .spacer{flex:1}
+.topbar button,.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 13px;font-size:13px;cursor:pointer;font-family:inherit;transition:.15s}
+.topbar button:hover,.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.primary:hover{opacity:.9;color:#fff}
+.hero{max-width:920px;margin:0 auto;padding:56px 24px 40px;text-align:center}
+.hero img{width:96px;height:96px;border-radius:20px;margin-bottom:18px}
+.hero h1{font-family:var(--serif);font-size:34px;margin:0 0 12px;letter-spacing:.5px}
+.hero .sub{color:var(--ink-2);font-size:16px;margin:0 auto 8px;max-width:680px}
+.hero .meta{color:var(--ink-3);font-size:13px;margin-bottom:26px}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.layout{max-width:1180px;margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:270px 1fr;gap:40px;align-items:start}
+.sidebar{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:16px}
+.sidebar h3{font-size:13px;color:var(--ink-3);margin:0 0 10px;font-weight:500;letter-spacing:1px}
+.sidebar .search{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit;margin-bottom:12px}
+.toc a{display:block;padding:5px 8px;border-radius:6px;color:var(--ink-2);font-size:13px;line-height:1.5}
+.toc a:hover{background:var(--accent-soft);color:var(--accent);text-decoration:none}
+.toc a.lvl1{font-weight:600;color:var(--ink);margin-top:8px}
+.toc a.active{background:var(--accent-soft);color:var(--accent)}
+.reader{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:40px 48px;box-shadow:var(--shadow);min-width:0}
+.reader h1{font-family:var(--serif);font-size:28px;margin:48px 0 20px;padding-bottom:12px;border-bottom:2px solid var(--accent)}
+.reader h1:first-child{margin-top:0}
+.reader h2{font-family:var(--serif);font-size:21px;margin:36px 0 14px;color:var(--accent)}
+.reader h3{font-size:17px;margin:26px 0 10px;color:var(--accent-2)}
+.reader h4{font-size:15px;margin:22px 0 8px;color:var(--ink)}
+.reader p{margin:14px 0}
+.reader li{margin:6px 0}
+.reader blockquote{margin:18px 0;padding:12px 18px;border-left:3px solid var(--accent-2);background:var(--accent-soft);color:var(--ink-2);border-radius:0 8px 8px 0}
+.reader hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+.reader pre{background:#12172a;color:#d6e2ff;padding:16px 18px;border-radius:10px;overflow:auto;font-size:13.5px;line-height:1.6}
+.reader pre code{background:transparent;padding:0;color:inherit}
+.reader code{background:var(--bg);padding:2px 6px;border-radius:5px;font-size:.9em}
+.reader table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14px}
+.reader th,.reader td{border:1px solid var(--line);padding:8px 12px;text-align:left}
+.reader th{background:var(--bg)}
+.footer{max-width:920px;margin:0 auto;padding:40px 24px 60px;text-align:center;border-top:1px solid var(--line);color:var(--ink-2)}
+.footer .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.footer p{font-size:13px}
+.totop{position:fixed;right:22px;bottom:22px;z-index:50;width:42px;height:42px;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--accent);font-size:18px;cursor:pointer;box-shadow:var(--shadow);display:none}
+.loading{padding:60px;text-align:center;color:var(--ink-3)}
+@media(max-width:860px){
+  .layout{grid-template-columns:1fr;gap:0}
+  .sidebar{position:static;max-height:none;margin-bottom:20px}
+  .reader{padding:24px 20px}
+  .hero h1{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="topbar">
+  <div class="brand"><img src="https://cdn.jsdelivr.net/gh/hustxia/codegen-from-scratch@main/assets/logo-128.png" alt="">从零构建 AI 代码生成器</div>
+  <div class="spacer"></div>
+  <a class="btn" href="https://github.com/hustxia/codegen-from-scratch" target="_blank" rel="noopener">GitHub</a>
+  <a class="btn primary" href="https://github.com/hustxia/codegen-from-scratch" target="_blank" rel="noopener">★ Star</a>
+  <button onclick="toggleTheme()" title="切换深浅色">◐</button>
+</div>
+
+<div class="hero">
+  <img src="https://cdn.jsdelivr.net/gh/hustxia/codegen-from-scratch@main/assets/logo-128.png" alt="从零构建 AI 代码生成器 Logo">
+  <h1>从零构建 AI 代码生成器</h1>
+  <p class="sub">Build Your Own AI Code Generator——一个几乎全程由 AI 助手驱动完成的完整项目实录：怎么定位、怎么验证、怎么让 AI 可控，以及踩过的每一个坑。</p>
+  <p class="meta">上下两册 · 7 部分 · 20 章 · 6 个附录 · 约 3.1 万字 · 42 天 67 版实录 · CC BY-SA 4.0 · 全文免费</p>
+  <div class="cta">
+    <a class="btn primary" href="#reader">开始阅读 ↓</a>
+    <a class="btn" href="https://github.com/hustxia/codegen-from-scratch/raw/main/docs/book.md" target="_blank" rel="noopener">下载全书 .md</a>
+    <a class="btn" href="https://github.com/hustxia/majiang-codegen" target="_blank" rel="noopener">书中开源项目 →</a>
+    <a class="btn" href="https://github.com/hustxia/codegen-from-scratch" target="_blank" rel="noopener">★ 给个 Star</a>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h3>目录导航</h3>
+    <input class="search" id="search" placeholder="搜索章节…" oninput="filterToc()">
+    <nav class="toc" id="toc"></nav>
+  </aside>
+  <main class="reader" id="reader">
+    <div class="loading" id="loading">正在加载全书…</div>
+    <div id="content"></div>
+  </main>
+</div>
+
+<div class="footer">
+  <p><b>如果这本书帮你少踩了一个坑、多管住了一次 AI，去 GitHub 点一个 Star 就是最好的回报。</b></p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/hustxia/codegen-from-scratch" target="_blank" rel="noopener">★ Star 支持</a>
+    <a class="btn" href="https://github.com/hustxia/codegen-from-scratch/issues" target="_blank" rel="noopener">提 Issue / 内容纠错</a>
+    <a class="btn" href="https://github.com/hustxia/majiang-codegen" target="_blank" rel="noopener">书中的开源项目 majiang-codegen</a>
+  </div>
+  <p>文字采用 CC BY-SA 4.0 · 分享请保留署名与相同方式共享 · 本站为开源项目的在线阅读版</p>
+</div>
+
+<button class="totop" id="totop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<script>
+const REPO='https://github.com/hustxia/codegen-from-scratch';
+marked.setOptions({gfm:true,breaks:true});
+
+function slug(i){return 'sec-'+i}
+
+fetch('book.md').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(md=>{
+  document.getElementById('loading').remove();
+  const content=document.getElementById('content');
+  content.innerHTML=marked.parse(md);
+
+  const toc=document.getElementById('toc');
+  const heads=content.querySelectorAll('h2,h3');
+  heads.forEach((h,i)=>{
+    h.id=slug(i);
+    const a=document.createElement('a');
+    a.href='#'+slug(i);
+    a.textContent=h.textContent.trim();
+    a.className=h.tagName==='H2'?'lvl1':'lvl2';
+    a.dataset.text=h.textContent.trim().toLowerCase();
+    toc.appendChild(a);
+  });
+
+  const links=[...toc.querySelectorAll('a')];
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(a=>a.classList.remove('active'));
+        const active=toc.querySelector('a[href="#'+e.target.id+'"]');
+        if(active){active.classList.add('active');active.scrollIntoView({block:'nearest'})}
+      }
+    });
+  },{rootMargin:'-70px 0px -70% 0px'});
+  heads.forEach(h=>obs.observe(h));
+}).catch(e=>{
+  document.getElementById('loading').innerHTML='加载失败：'+e.message+'<br><a href="'+REPO+'/raw/main/docs/book.md">点此直接下载全书</a>';
+});
+
+function filterToc(){
+  const q=document.getElementById('search').value.trim().toLowerCase();
+  document.querySelectorAll('#toc a').forEach(a=>{
+    a.style.display=a.dataset.text.includes(q)?'block':'none';
+  });
+}
+
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem('cfs-theme',next);
+}
+(function(){
+  const t=localStorage.getItem('cfs-theme');
+  if(t==='dark')document.documentElement.setAttribute('data-theme','dark');
+  window.addEventListener('scroll',()=>{
+    const h=document.documentElement;
+    const pct=h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100;
+    document.getElementById('progress').style.width=pct+'%';
+    document.getElementById('totop').style.display=h.scrollTop>500?'block':'none';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# 本地工作文件不进仓库
+推广文案/
+配图/
+_contrast/
+爆款对标*
+*.local.md
+tools/__pycache__/
+_tmp_*
+上册/
+下册/
